@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai-hebrew-voice — תבניות פרומפט לסוכנים קוליים בעברית | Speaq.Ai</title>
+<meta name="description" content="Open-source Hebrew voice-agent prompt templates by Speaq.Ai. תבניות פרומפט לסוכנים קוליים בעברית.">
+<style>
+  :root {
+    --bg: #fafafb; --fg: #1d1d24; --muted: #62626e; --card: #fff;
+    --border: #e4e4ea; --accent: #6c47ff; --accent-fg: #fff; --code: #f1f0f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #121216; --fg: #ececf1; --muted: #a0a0ad; --card: #1b1b21;
+            --border: #2d2d36; --accent: #8f73ff; --code: #24242c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif;
+         background: var(--bg); color: var(--fg); }
+  a { color: var(--accent); }
+  header { padding: 2rem 1.25rem 1.25rem; border-bottom: 1px solid var(--border); background: var(--card); }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  header .top { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+  h1 { margin: 0; font-size: 1.6rem; }
+  header p { margin: .4rem 0 0; color: var(--muted); }
+  .cta { display: inline-block; padding: .65rem 1.1rem; border-radius: 10px; background: var(--accent);
+         color: var(--accent-fg); text-decoration: none; font-weight: 600; white-space: nowrap; }
+  .cta:hover { filter: brightness(1.08); }
+  main { display: grid; grid-template-columns: 320px 1fr; gap: 1.25rem; padding: 1.25rem; }
+  @media (max-width: 820px) { main { grid-template-columns: 1fr; } }
+  aside input { width: 100%; padding: .55rem .75rem; border: 1px solid var(--border); border-radius: 8px;
+                background: var(--card); color: var(--fg); font: inherit; margin-bottom: .75rem; }
+  #list { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  #list button { width: 100%; text-align: start; padding: .7rem .85rem; border: 1px solid var(--border);
+                 border-radius: 10px; background: var(--card); color: var(--fg); cursor: pointer; font: inherit; }
+  #list button[aria-current="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  #list .he { font-weight: 600; display: block; }
+  #list .en { color: var(--muted); font-size: .85rem; display: block; }
+  .tag { display: inline-block; font-size: .72rem; padding: 0 .45rem; border-radius: 99px;
+         border: 1px solid var(--border); color: var(--muted); margin-top: .3rem; }
+  article { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem 1.5rem; min-width: 0; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: flex-end; margin-bottom: .5rem; }
+  .btn { padding: .4rem .8rem; border: 1px solid var(--border); border-radius: 8px; background: var(--bg);
+         color: var(--fg); font: inherit; font-size: .9rem; cursor: pointer; text-decoration: none; }
+  #preview h1 { font-size: 1.5rem; margin-top: 0; }
+  #preview h2 { font-size: 1.15rem; margin-top: 1.6rem; border-bottom: 1px solid var(--border); padding-bottom: .25rem; }
+  #preview blockquote { margin: 0 0 1rem; padding: .5rem .9rem; border-inline-start: 4px solid var(--accent);
+                        background: var(--code); border-radius: 6px; }
+  #preview code { background: var(--code); padding: .05rem .35rem; border-radius: 4px; font-size: .9em;
+                  unicode-bidi: isolate; direction: ltr; }
+  #preview pre { background: var(--code); padding: .8rem; border-radius: 8px; overflow: auto; direction: ltr; text-align: left; }
+  #preview pre code { padding: 0; background: none; }
+  #preview table { border-collapse: collapse; width: 100%; margin: .75rem 0; display: block; overflow-x: auto; }
+  #preview th, #preview td { border: 1px solid var(--border); padding: .4rem .6rem; text-align: start; vertical-align: top; }
+  #preview th { background: var(--code); }
+  #preview hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+  #preview li { margin: .2rem 0; }
+  .ltr { direction: ltr; text-align: left; }
+  footer { text-align: center; color: var(--muted); padding: 1.5rem 1rem 2.5rem; font-size: .9rem; }
+  .err { color: #c0392b; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div>
+      <h1>ai-hebrew-voice</h1>
+      <p>תבניות פרומפט מוכנות לסוכנים קוליים בעברית · <span dir="ltr">Hebrew voice-agent prompt templates</span></p>
+    </div>
+    <a class="cta" href="https://speaq.ai" target="_blank" rel="noopener">Try it live on Speaq.Ai ←</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <aside>
+    <input id="search" type="search" placeholder="חיפוש תבנית… / Search" aria-label="Search templates">
+    <ul id="list" aria-label="Templates"></ul>
+    <p style="margin-top:1rem"><a href="docs/tips.md">טיפים: מלכודות TTS/STT בעברית</a></p>
+  </aside>
+  <article>
+    <div class="toolbar" id="toolbar" hidden>
+      <button class="btn" id="copy" type="button">העתקת הפרומפט</button>
+      <a class="btn" id="raw" href="#" target="_blank" rel="noopener">Markdown</a>
+    </div>
+    <div id="preview">טוען תבניות…</div>
+  </article>
+</main>
+
+<footer>
+  נבנה על ידי <a href="https://speaq.ai" target="_blank" rel="noopener">Speaq.Ai</a> — סוכנים קוליים בעברית לעסקים ·
+  <a href="https://speaq.ai" target="_blank" rel="noopener">Try it live on Speaq.Ai</a> ·
+  <a href="LICENSE">MIT License</a>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const listEl = $("#list"), previewEl = $("#preview"), toolbar = $("#toolbar");
+  let templates = [], current = null, currentText = "";
+
+  // ---- Minimal, safe Markdown renderer (no external deps) ----
+  const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function inline(s) {
+    const codes = [];
+    s = s.replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return "\u0000" + (codes.length - 1) + "\u0000"; });
+    s = esc(s);
+    s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => {
+      const raw = u.replace(/&amp;/g, "&");
+      const safe = /^(https?:|mailto:|#|[\w./-]+$)/i.test(raw) && !/^javascript:/i.test(raw);
+      return safe ? `<a href="${esc(raw)}" target="_blank" rel="noopener">${t}</a>` : t;
+    });
+    s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+    s = s.replace(/&lt;sub&gt;([\s\S]*?)&lt;\/sub&gt;/g, "<sub>$1</sub>");
+    return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(codes[+i])}</code>`);
+  }
+  function md(src) {
+    const lines = src.replace(/\r\n?/g, "\n").split("\n");
+    let out = "", i = 0;
+    const listStack = []; // {type, indent}
+    const closeLists = (indent = -1) => {
+      while (listStack.length && listStack[listStack.length - 1].indent > indent) out += `</li></${listStack.pop().type}>`;
+    };
+    while (i < lines.length) {
+      const line = lines[i];
+      if (/^```/.test(line)) {
+        closeLists(); const buf = []; i++;
+        while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++]);
+        out += `<pre><code>${esc(buf.join("\n"))}</code></pre>`; i++; continue;
+      }
+      if (!line.trim()) { i++; continue; }
+      let m;
+      if ((m = line.match(/^(#{1,6})\s+(.*)/))) { closeLists(); const n = m[1].length; out += `<h${n}>${inline(m[2])}</h${n}>`; i++; continue; }
+      if (/^(-{3,}|\*{3,})\s*$/.test(line)) { closeLists(); out += "<hr>"; i++; continue; }
+      if (/^>\s?/.test(line)) {
+        closeLists(); const buf = [];
+        while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(inline(lines[i++].replace(/^>\s?/, "")));
+        out += `<blockquote dir="auto">${buf.join("<br>")}</blockquote>`; continue;
+      }
+      if (/^\|/.test(line) && i + 1 < lines.length && /^\|?\s*:?-+/.test(lines[i + 1])) {
+        closeLists();
+        const cells = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => inline(c.trim()));
+        out += "<table><thead><tr>" + cells(line).map((c) => `<th>${c}</th>`).join("") + "</tr></thead><tbody>";
+        i += 2;
+        while (i < lines.length && /^\|/.test(lines[i])) out += "<tr>" + cells(lines[i++]).map((c) => `<td>${c}</td>`).join("") + "</tr>";
+        out += "</tbody></table>"; continue;
+      }
+      if ((m = line.match(/^(\s*)([-*]|\d+\.)\s+(.*)/))) {
+        const indent = m[1].length, type = /\d/.test(m[2]) ? "ol" : "ul";
+        const top = listStack[listStack.length - 1];
+        if (!top || indent > top.indent) { out += `<${type}>`; listStack.push({ type, indent }); }
+        else { closeLists(indent); const t = listStack[listStack.length - 1];
+          if (t && t.indent === indent && t.type === type) out += "</li>";
+          else { if (t && t.indent === indent) out += `</li></${listStack.pop().type}>`; out += `<${type}>`; listStack.push({ type, indent }); } }
+        out += `<li>${inline(m[3])}`; i++; continue;
+      }
+      closeLists();
+      const buf = [];
+      while (i < lines.length && lines[i].trim() && !/^(#|>|\||```|\s*([-*]|\d+\.)\s|-{3,}\s*$)/.test(lines[i])) buf.push(inline(lines[i++]));
+      out += `<p>${buf.join("<br>")}</p>`;
+    }
+    closeLists();
+    return out;
+  }
+
+  // ---- UI ----
+  function renderList(filter = "") {
+    const q = filter.trim().toLowerCase();
+    listEl.innerHTML = "";
+    templates
+      .filter((t) => !q || [t.id, t.title_he, t.title_en, t.use_case, t.industry].join(" ").toLowerCase().includes(q))
+      .forEach((t) => {
+        const li = document.createElement("li");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.setAttribute("aria-current", String(current && current.id === t.id));
+        b.innerHTML = `<span class="he">${esc(t.title_he)}</span><span class="en ltr" dir="ltr">${esc(t.title_en)}</span>` +
+                      `<span class="tag" dir="ltr">${esc(t.direction)}</span> <span class="tag" dir="ltr">${esc(t.industry)}</span>`;
+        b.addEventListener("click", () => { location.hash = t.id; });
+        li.appendChild(b); listEl.appendChild(li);
+      });
+    if (!listEl.children.length) listEl.innerHTML = "<li>לא נמצאו תבניות.</li>";
+  }
+
+  async function show(id) {
+    const t = templates.find((x) => x.id === id) || templates[0];
+    if (!t) return;
+    current = t; renderList($("#search").value);
+    previewEl.textContent = "טוען…";
+    try {
+      const res = await fetch(t.file);
+      if (!res.ok) throw new Error(res.status + " " + res.statusText);
+      currentText = await res.text();
+      previewEl.innerHTML = md(currentText);
+      $("#raw").href = t.file;
+      toolbar.hidden = false;
+      document.title = `${t.title_he} — ai-hebrew-voice | Speaq.Ai`;
+    } catch (e) {
+      toolbar.hidden = true;
+      previewEl.innerHTML = `<p class="err">שגיאה בטעינת ${esc(t.file)}: ${esc(String(e.message))}</p>`;
+    }
+  }
+
+  $("#copy").addEventListener("click", async () => {
+    const btn = $("#copy");
+    try { await navigator.clipboard.writeText(currentText); btn.textContent = "הועתק ✓"; }
+    catch { btn.textContent = "ההעתקה נכשלה"; }
+    setTimeout(() => (btn.textContent = "העתקת הפרומפט"), 1500);
+  });
+  $("#search").addEventListener("input", (e) => renderList(e.target.value));
+  window.addEventListener("hashchange", () => show(decodeURIComponent(location.hash.slice(1))));
+
+  fetch("templates/index.json")
+    .then((r) => { if (!r.ok) throw new Error(r.status + " " + r.statusText); return r.json(); })
+    .then((data) => {
+      templates = data.templates || [];
+      renderList();
+      show(decodeURIComponent(location.hash.slice(1)));
+    })
+    .catch((e) => {
+      previewEl.innerHTML = `<p class="err">לא ניתן לטעון את templates/index.json (${esc(String(e.message))}).</p>` +
+        `<p class="ltr" dir="ltr">If you opened this file directly from disk, serve it over HTTP instead: <code>python3 -m http.server</code></p>`;
+    });
+})();
+</script>
+</body>
+</html>

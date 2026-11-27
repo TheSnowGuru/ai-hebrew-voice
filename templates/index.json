@@ -1,0 +1,90 @@
+{
+  "name": "ai-hebrew-voice",
+  "description": "Hebrew voice-agent prompt templates",
+  "author": "Speaq.Ai",
+  "homepage": "https://speaq.ai",
+  "license": "MIT",
+  "language": "he",
+  "templates": [
+    {
+      "id": "after-hours-receptionist",
+      "file": "templates/after-hours-receptionist.md",
+      "title_he": "מזכירות אחרי שעות הפעילות",
+      "title_en": "After-Hours Receptionist",
+      "use_case": "After-hours answering — take messages, answer basic FAQs, route urgent calls to on-call staff",
+      "direction": "inbound",
+      "industry": "general",
+      "variables": ["business_name", "agent_name", "agent_gender", "business_type", "opening_hours", "faq", "urgent_criteria", "on_call_number", "callback_promise"]
+    },
+    {
+      "id": "clinic-appointment-booking",
+      "file": "templates/clinic-appointment-booking.md",
+      "title_he": "קביעת תורים למרפאה",
+      "title_en": "Clinic Appointment Booking",
+      "use_case": "Inbound/outbound calls for clinics, dentists and therapists",
+      "direction": "both",
+      "industry": "healthcare",
+      "variables": ["business_name", "agent_name", "agent_gender", "services", "opening_hours", "address", "cancellation_policy", "emergency_number"]
+    },
+    {
+      "id": "customer-support",
+      "file": "templates/customer-support.md",
+      "title_he": "שירות לקוחות — קו ראשון",
+      "title_en": "Customer Support (First Line)",
+      "use_case": "Inbound first-line support — resolve common issues from a knowledge base, open tickets, escalate to humans",
+      "direction": "inbound",
+      "industry": "general",
+      "variables": ["business_name", "agent_name", "agent_gender", "knowledge_base", "support_hours", "verification_method", "sla", "transfer_number"]
+    },
+    {
+      "id": "delivery-status",
+      "file": "templates/delivery-status.md",
+      "title_he": "סטטוס משלוח",
+      "title_en": "Delivery Status",
+      "use_case": "Inbound \"where is my order\" line and outbound delivery coordination",
+      "direction": "both",
+      "industry": "ecommerce-logistics",
+      "variables": ["business_name", "agent_name", "agent_gender", "order_lookup", "carrier_name", "delivery_windows", "change_cutoff", "delay_threshold_days"]
+    },
+    {
+      "id": "lead-qualification",
+      "file": "templates/lead-qualification.md",
+      "title_he": "סינון והכשרת לידים",
+      "title_en": "Lead Qualification",
+      "use_case": "Outbound follow-up on web leads, inbound sales line",
+      "direction": "both",
+      "industry": "sales",
+      "variables": ["business_name", "agent_name", "agent_gender", "lead_name", "lead_source", "product", "qualification_criteria", "sales_rep_title", "ai_disclosure"]
+    },
+    {
+      "id": "payment-reminder",
+      "file": "templates/payment-reminder.md",
+      "title_he": "תזכורת תשלום",
+      "title_en": "Payment Reminder",
+      "use_case": "Outbound, courteous reminders for overdue or upcoming payments",
+      "direction": "outbound",
+      "industry": "finance",
+      "variables": ["business_name", "agent_name", "agent_gender", "customer_name", "amount_due", "due_date", "invoice_number", "payment_link_method", "payment_options", "ai_disclosure"]
+    },
+    {
+      "id": "real-estate-inquiry",
+      "file": "templates/real-estate-inquiry.md",
+      "title_he": "פניות נדל״ן",
+      "title_en": "Real Estate Inquiry",
+      "use_case": "Inbound calls on property listings (sale/rent) for agencies and developers",
+      "direction": "inbound",
+      "industry": "real-estate",
+      "variables": ["business_name", "agent_name", "agent_gender", "listings", "agent_title", "viewing_slots", "service_areas"]
+    },
+    {
+      "id": "restaurant-reservations",
+      "file": "templates/restaurant-reservations.md",
+      "title_he": "הזמנת מקומות במסעדה",
+      "title_en": "Restaurant Reservations",
+      "use_case": "Inbound reservation line for restaurants, cafés and bars",
+      "direction": "inbound",
+      "industry": "hospitality",
+      "variables": ["business_name", "agent_name", "agent_gender", "opening_hours", "address", "max_party_size", "kashrut", "seating_areas", "deposit_policy"]
+    }
+  ]
+}
